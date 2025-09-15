@@ -1,0 +1,127 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\User\\source\\repos\\tamagoci\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|c:\\users\\user\\source\\repos\\tamagoci\\tamagoci\\gamesettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|solutionrelative:tamagoci\\gamesettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|c:\\users\\user\\source\\repos\\tamagoci\\tamagoci\\settingswindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|solutionrelative:tamagoci\\settingswindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|c:\\users\\user\\source\\repos\\tamagoci\\tamagoci\\settingswindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|solutionrelative:tamagoci\\settingswindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|C:\\Users\\User\\source\\repos\\tamagoci\\tamagoci\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|solutionrelative:tamagoci\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|c:\\users\\user\\source\\repos\\tamagoci\\tamagoci\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|solutionrelative:tamagoci\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 5,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{b1e99781-ab81-11d0-b683-00aa00a3ee26}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "GameSettings.cs",
+              "DocumentMoniker": "C:\\Users\\User\\source\\repos\\tamagoci\\tamagoci\\GameSettings.cs",
+              "RelativeDocumentMoniker": "tamagoci\\GameSettings.cs",
+              "ToolTip": "C:\\Users\\User\\source\\repos\\tamagoci\\tamagoci\\GameSettings.cs",
+              "RelativeToolTip": "tamagoci\\GameSettings.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-15T08:32:12.028Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "SettingsWindow.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\User\\source\\repos\\tamagoci\\tamagoci\\SettingsWindow.xaml.cs",
+              "RelativeDocumentMoniker": "tamagoci\\SettingsWindow.xaml.cs",
+              "ToolTip": "C:\\Users\\User\\source\\repos\\tamagoci\\tamagoci\\SettingsWindow.xaml.cs",
+              "RelativeToolTip": "tamagoci\\SettingsWindow.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-15T08:31:47.255Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "SettingsWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\User\\source\\repos\\tamagoci\\tamagoci\\SettingsWindow.xaml",
+              "RelativeDocumentMoniker": "tamagoci\\SettingsWindow.xaml",
+              "ToolTip": "C:\\Users\\User\\source\\repos\\tamagoci\\tamagoci\\SettingsWindow.xaml",
+              "RelativeToolTip": "tamagoci\\SettingsWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-09-15T08:31:21.772Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "MainWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\User\\source\\repos\\tamagoci\\tamagoci\\MainWindow.xaml",
+              "RelativeDocumentMoniker": "tamagoci\\MainWindow.xaml",
+              "ToolTip": "C:\\Users\\User\\source\\repos\\tamagoci\\tamagoci\\MainWindow.xaml",
+              "RelativeToolTip": "tamagoci\\MainWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-09-15T07:48:38.415Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "MainWindow.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\User\\source\\repos\\tamagoci\\tamagoci\\MainWindow.xaml.cs",
+              "RelativeDocumentMoniker": "tamagoci\\MainWindow.xaml.cs",
+              "ToolTip": "C:\\Users\\User\\source\\repos\\tamagoci\\tamagoci\\MainWindow.xaml.cs",
+              "RelativeToolTip": "tamagoci\\MainWindow.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAA2AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-15T07:48:37.467Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

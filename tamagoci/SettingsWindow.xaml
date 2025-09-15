@@ -1,0 +1,87 @@
+﻿<Window x:Class="tamagoci.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:tamagoci"
+        Title="Настройки - Тамагочи" Height="300" Width="400"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
+        Background="#F0F0F0">
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Width" Value="100"/>
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="FontFamily" Value="Arial"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="CornflowerBlue"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="5">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="Width" Value="150"/>
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="FontFamily" Value="Arial"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="#333333"/>
+        </Style>
+        <Style TargetType="CheckBox">
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="FontFamily" Value="Arial"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <!-- Фоновое изображение -->
+        <Grid.Background>
+            <ImageBrush ImageSource="C:/Users/User/Downloads/background.png" Stretch="Fill"/>
+        </Grid.Background>
+        <StackPanel Margin="20" VerticalAlignment="Center">
+            <TextBlock Text="Настройки игры" FontSize="20" FontWeight="Bold"
+                       HorizontalAlignment="Center" Margin="0,0,0,20"/>
+            <!-- Уровень сложности -->
+            <StackPanel Orientation="Horizontal" Margin="0,5">
+                <TextBlock Text="Уровень сложности:" Width="100"/>
+                <ComboBox x:Name="DifficultyComboBox" SelectedIndex="{Binding Path=Difficulty, Source={x:Static local:GameSettings.Instance}, Mode=TwoWay}">
+                    <ComboBoxItem Content="Лёгкий"/>
+                    <ComboBoxItem Content="Средний"/>
+                    <ComboBoxItem Content="Сложный"/>
+                </ComboBox>
+            </StackPanel>
+            <!-- Звуковые эффекты -->
+            <StackPanel Orientation="Horizontal" Margin="0,5">
+                <TextBlock Text="Звуковые эффекты:" Width="100"/>
+                <CheckBox x:Name="SoundCheckBox" Content="Включены"
+                          IsChecked="{Binding Path=SoundEnabled, Source={x:Static local:GameSettings.Instance}, Mode=TwoWay}"/>
+            </StackPanel>
+            <!-- Тема оформления -->
+            <StackPanel Orientation="Horizontal" Margin="0,5">
+                <TextBlock Text="Тема оформления:" Width="100"/>
+                <ComboBox x:Name="ThemeComboBox" SelectedIndex="{Binding Path=Theme, Source={x:Static local:GameSettings.Instance}, Mode=TwoWay}">
+                    <ComboBoxItem Content="Светлая"/>
+                    <ComboBoxItem Content="Тёмная"/>
+                </ComboBox>
+            </StackPanel>
+            <!-- Кнопки -->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
+                <Button Content="Сохранить" Click="SaveButton_Click"/>
+                <Button Content="Отмена" Click="CancelButton_Click"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>
