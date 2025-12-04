@@ -1,0 +1,90 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Media.Imaging;
+using System.Windows.Shapes;
+
+namespace tamagoci
+{
+    public partial class CleanLlamaGameWindow : Window
+    {
+        private Random _rnd = new Random();
+        private List<Ellipse> _spots = new List<Ellipse>();
+        private int _spotsToClean = 8;
+        private Action<int> _onGameEnd;
+
+        public CleanLlamaGameWindow(Action<int> onGameEnd)
+        {
+            InitializeComponent();
+            _onGameEnd = onGameEnd;
+            Loaded += CleanLlamaGameWindow_Loaded;
+        }
+
+        private void CleanLlamaGameWindow_Loaded(object sender, RoutedEventArgs e)
+        {
+            // Center the llama image in the canvas
+            LlamaImage.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+            double canvasWidth = GameCanvas.ActualWidth;
+            double canvasHeight = GameCanvas.ActualHeight;
+            double left = Math.Max(0, (canvasWidth - LlamaImage.Width) / 2);
+            double top = Math.Max(0, (canvasHeight - LlamaImage.Height) / 2);
+            Canvas.SetLeft(LlamaImage, left);
+            Canvas.SetTop(LlamaImage, top);
+
+            CreateSpots();
+        }
+
+        private void CreateSpots()
+        {
+            GameCanvas.Children.Clear();
+            GameCanvas.Children.Add(LlamaImage);
+            _spots.Clear();
+            for (int i = 0; i < _spotsToClean; i++)
+            {
+                var spot = new Ellipse
+                {
+                    Width = _rnd.Next(18, 36),
+                    Height = 20,
+                    Fill = System.Windows.Media.Brushes.SaddleBrown,
+                    Opacity = 0.95
+                };
+                double left = Canvas.GetLeft(LlamaImage) + _rnd.NextDouble() * (LlamaImage.Width - spot.Width);
+                double top = Canvas.GetTop(LlamaImage) + _rnd.NextDouble() * (LlamaImage.Height - spot.Height);
+                Canvas.SetLeft(spot, left);
+                Canvas.SetTop(spot, top);
+                spot.MouseLeftButtonDown += Spot_MouseLeftButtonDown;
+                _spots.Add(spot);
+                GameCanvas.Children.Add(spot);
+            }
+            UpdateProgress();
+        }
+
+        private void Spot_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            var spot = sender as Ellipse;
+            if (spot == null) return;
+            GameCanvas.Children.Remove(spot);
+            _spots.Remove(spot);
+            UpdateProgress();
+            if (_spots.Count == 0)
+            {
+                WinGame();
+            }
+        }
+
+        private void UpdateProgress()
+        {
+            int cleaned = _spotsToClean - _spots.Count;
+            CleanProgressBar.Value = (cleaned * 100) / _spotsToClean;
+        }
+
+        private void WinGame()
+        {
+            MessageBox.Show("Лама чиста! Вы заработали $10.");
+            _onGameEnd?.Invoke(10);
+            this.Close();
+        }
+    }
+}

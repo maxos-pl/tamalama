@@ -1,0 +1,69 @@
+﻿using System;
+
+namespace tamagoci
+{
+    public class Pet
+    {
+        public double Hunger { get; set; } = 100;
+        public double Happiness { get; set; } = 100;
+        public double Health { get; set; } = 100;
+        public double Sleep { get; set; } = 100;
+        public double Cleanliness { get; set; } = 100; // Добавлен чистота для кнопки "Чистить"
+
+        private Random _random = new Random();
+
+        public void UpdateStatuses(int difficulty)
+        {
+            // Снижение статусов в зависимости от сложности (0: Лёгкий, 1: Средний, 2: Сложный)
+            double decreaseFactor;
+            switch (difficulty)
+            {
+                case 0:
+                    decreaseFactor = 1.0;  // Лёгкий: -1
+                    break;
+                case 1:
+                    decreaseFactor = 2.0;  // Средний: -2
+                    break;
+                case 2:
+                    decreaseFactor = 3.0;  // Сложный: -3
+                    break;
+                default:
+                    decreaseFactor = 1.0;
+                    break;
+            }
+
+            Hunger = Math.Max(0, Hunger - _random.NextDouble() * decreaseFactor);
+            Happiness = Math.Max(0, Happiness - _random.NextDouble() * decreaseFactor);
+            Health = Math.Max(0, Health - _random.NextDouble() * decreaseFactor * 0.5); // Здоровье снижается медленнее
+            Sleep = Math.Max(0, Sleep - _random.NextDouble() * decreaseFactor);
+            Cleanliness = Math.Max(0, Cleanliness - _random.NextDouble() * decreaseFactor * 0.5);
+
+            // Взаимосвязи: низкий голод влияет на здоровье, низкая чистота на здоровье
+            if (Hunger < 20) Health = Math.Max(0, Health - 1);
+            if (Cleanliness < 20) Health = Math.Max(0, Health - 1);
+        }
+
+        public void Feed()
+        {
+            Hunger = Math.Min(100, Hunger + 20 + _random.NextDouble() * 10);
+        }
+
+        public void Play()
+        {
+            Happiness = Math.Min(100, Happiness + 15 + _random.NextDouble() * 10);
+            Sleep = Math.Max(0, Sleep - 5); // Игра утомляет
+        }
+
+        public void Heal()
+        {
+            Health = Math.Min(100, Health + 25 + _random.NextDouble() * 10);
+        }
+
+        public void Clean()
+        {
+            Cleanliness = Math.Min(100, Cleanliness + 30 + _random.NextDouble() * 10);
+            // Чистка может улучшить здоровье
+            Health = Math.Min(100, Health + 5);
+        }
+    }
+}

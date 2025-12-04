@@ -1,26 +1,78 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\User\\source\\repos\\tamagoci\\",
+  "WorkspaceRootPath": "C:\\Users\\User\\source\\repos\\tamagoci\\tamalama\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|c:\\users\\user\\source\\repos\\tamagoci\\tamagoci\\settingswindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|solutionrelative:tamagoci\\settingswindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+      "AbsoluteMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|c:\\users\\user\\source\\repos\\tamagoci\\tamalama\\tamagoci\\dinogamewindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|solutionrelative:tamagoci\\dinogamewindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|c:\\users\\user\\source\\repos\\tamagoci\\tamagoci\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "AbsoluteMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|c:\\users\\user\\source\\repos\\tamagoci\\tamalama\\tamagoci\\dinogamewindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|solutionrelative:tamagoci\\dinogamewindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|c:\\users\\user\\source\\repos\\tamagoci\\tamalama\\tamagoci\\snakegamewindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|solutionrelative:tamagoci\\snakegamewindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|c:\\users\\user\\source\\repos\\tamagoci\\tamalama\\tamagoci\\snakegamewindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|solutionrelative:tamagoci\\snakegamewindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|c:\\users\\user\\source\\repos\\tamagoci\\tamalama\\tamagoci\\plantgamewindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|solutionrelative:tamagoci\\plantgamewindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|c:\\users\\user\\source\\repos\\tamagoci\\tamalama\\tamagoci\\plantgamewindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|solutionrelative:tamagoci\\plantgamewindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|C:\\Users\\User\\source\\repos\\tamagoci\\tamalama\\tamagoci\\minigameswindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|solutionrelative:tamagoci\\minigameswindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|C:\\Users\\User\\source\\repos\\tamagoci\\tamalama\\tamagoci\\minigameswindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|solutionrelative:tamagoci\\minigameswindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|c:\\users\\user\\source\\repos\\tamagoci\\tamalama\\tamagoci\\gamewindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|solutionrelative:tamagoci\\gamewindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|C:\\Users\\User\\source\\repos\\tamagoci\\tamalama\\tamagoci\\gamewindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|solutionrelative:tamagoci\\gamewindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|C:\\Users\\User\\source\\repos\\tamagoci\\tamalama\\tamagoci\\foodshopwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|solutionrelative:tamagoci\\foodshopwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|C:\\Users\\User\\source\\repos\\tamagoci\\tamalama\\tamagoci\\foodshopwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|solutionrelative:tamagoci\\foodshopwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|C:\\Users\\User\\source\\repos\\tamagoci\\tamalama\\tamagoci\\pet.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|solutionrelative:tamagoci\\pet.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|C:\\Users\\User\\source\\repos\\tamagoci\\tamalama\\tamagoci\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|solutionrelative:tamagoci\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|C:\\Users\\User\\source\\repos\\tamagoci\\tamalama\\tamagoci\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
       "RelativeMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|solutionrelative:tamagoci\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|c:\\users\\user\\source\\repos\\tamagoci\\tamagoci\\settingswindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|C:\\Users\\User\\source\\repos\\tamagoci\\tamalama\\tamagoci\\settingswindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|solutionrelative:tamagoci\\settingswindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|C:\\Users\\User\\source\\repos\\tamagoci\\tamalama\\tamagoci\\settingswindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|solutionrelative:tamagoci\\settingswindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|c:\\users\\user\\source\\repos\\tamagoci\\tamagoci\\gamesettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|C:\\Users\\User\\source\\repos\\tamagoci\\tamalama\\tamagoci\\gamesettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|solutionrelative:tamagoci\\gamesettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|C:\\Users\\User\\source\\repos\\tamagoci\\tamagoci\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{5F46FCFF-9B25-4912-9F56-88833B45095C}|tamagoci\\tamagoci.csproj|solutionrelative:tamagoci\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -30,7 +82,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 8,
+          "SelectedChildIndex": 5,
           "Children": [
             {
               "$type": "Bookmark",
@@ -53,71 +105,221 @@
               "Name": "ST:0:0:{b1e99781-ab81-11d0-b683-00aa00a3ee26}"
             },
             {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "GameSettings.cs",
-              "DocumentMoniker": "C:\\Users\\User\\source\\repos\\tamagoci\\tamagoci\\GameSettings.cs",
-              "RelativeDocumentMoniker": "tamagoci\\GameSettings.cs",
-              "ToolTip": "C:\\Users\\User\\source\\repos\\tamagoci\\tamagoci\\GameSettings.cs",
-              "RelativeToolTip": "tamagoci\\GameSettings.cs",
-              "ViewState": "AgIAACkAAAAAAAAAAAAIwAkAAAAlAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-15T08:32:12.028Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "SettingsWindow.xaml.cs",
-              "DocumentMoniker": "C:\\Users\\User\\source\\repos\\tamagoci\\tamagoci\\SettingsWindow.xaml.cs",
-              "RelativeDocumentMoniker": "tamagoci\\SettingsWindow.xaml.cs",
-              "ToolTip": "C:\\Users\\User\\source\\repos\\tamagoci\\tamagoci\\SettingsWindow.xaml.cs",
-              "RelativeToolTip": "tamagoci\\SettingsWindow.xaml.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAMAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-15T08:31:47.255Z",
-              "EditorCaption": ""
-            },
-            {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "SettingsWindow.xaml",
-              "DocumentMoniker": "C:\\Users\\User\\source\\repos\\tamagoci\\tamagoci\\SettingsWindow.xaml",
-              "RelativeDocumentMoniker": "tamagoci\\SettingsWindow.xaml",
-              "ToolTip": "C:\\Users\\User\\source\\repos\\tamagoci\\tamagoci\\SettingsWindow.xaml",
-              "RelativeToolTip": "tamagoci\\SettingsWindow.xaml",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2025-09-15T08:31:21.772Z",
+              "Title": "DinoGameWindow.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\User\\source\\repos\\tamagoci\\tamalama\\tamagoci\\DinoGameWindow.xaml.cs",
+              "RelativeDocumentMoniker": "tamagoci\\DinoGameWindow.xaml.cs",
+              "ToolTip": "C:\\Users\\User\\source\\repos\\tamagoci\\tamalama\\tamagoci\\DinoGameWindow.xaml.cs",
+              "RelativeToolTip": "tamagoci\\DinoGameWindow.xaml.cs",
+              "ViewState": "AgIAAKAAAAAAAAAAAADwv8EAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-13T07:53:08.615Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "MainWindow.xaml",
-              "DocumentMoniker": "C:\\Users\\User\\source\\repos\\tamagoci\\tamagoci\\MainWindow.xaml",
-              "RelativeDocumentMoniker": "tamagoci\\MainWindow.xaml",
-              "ToolTip": "C:\\Users\\User\\source\\repos\\tamagoci\\tamagoci\\MainWindow.xaml",
-              "RelativeToolTip": "tamagoci\\MainWindow.xaml",
+              "Title": "DinoGameWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\User\\source\\repos\\tamagoci\\tamalama\\tamagoci\\DinoGameWindow.xaml",
+              "RelativeDocumentMoniker": "tamagoci\\DinoGameWindow.xaml",
+              "ToolTip": "C:\\Users\\User\\source\\repos\\tamagoci\\tamalama\\tamagoci\\DinoGameWindow.xaml",
+              "RelativeToolTip": "tamagoci\\DinoGameWindow.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2025-09-15T07:48:38.415Z",
+              "WhenOpened": "2025-10-13T07:52:55.879Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "SnakeGameWindow.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\User\\source\\repos\\tamagoci\\tamalama\\tamagoci\\SnakeGameWindow.xaml.cs",
+              "RelativeDocumentMoniker": "tamagoci\\SnakeGameWindow.xaml.cs",
+              "ToolTip": "C:\\Users\\User\\source\\repos\\tamagoci\\tamalama\\tamagoci\\SnakeGameWindow.xaml.cs",
+              "RelativeToolTip": "tamagoci\\SnakeGameWindow.xaml.cs",
+              "ViewState": "AgIAAJsAAAAAAAAAAAAAAJsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-13T07:52:36.59Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "SnakeGameWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\User\\source\\repos\\tamagoci\\tamalama\\tamagoci\\SnakeGameWindow.xaml",
+              "RelativeDocumentMoniker": "tamagoci\\SnakeGameWindow.xaml",
+              "ToolTip": "C:\\Users\\User\\source\\repos\\tamagoci\\tamalama\\tamagoci\\SnakeGameWindow.xaml",
+              "RelativeToolTip": "tamagoci\\SnakeGameWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-10-13T07:52:11.97Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 4,
-              "Title": "MainWindow.xaml.cs",
-              "DocumentMoniker": "C:\\Users\\User\\source\\repos\\tamagoci\\tamagoci\\MainWindow.xaml.cs",
-              "RelativeDocumentMoniker": "tamagoci\\MainWindow.xaml.cs",
-              "ToolTip": "C:\\Users\\User\\source\\repos\\tamagoci\\tamagoci\\MainWindow.xaml.cs",
-              "RelativeToolTip": "tamagoci\\MainWindow.xaml.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAA2AAAAAAAAAA==",
+              "Title": "PlantGameWindow.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\User\\source\\repos\\tamagoci\\tamalama\\tamagoci\\PlantGameWindow.xaml.cs",
+              "RelativeDocumentMoniker": "tamagoci\\PlantGameWindow.xaml.cs",
+              "ToolTip": "C:\\Users\\User\\source\\repos\\tamagoci\\tamalama\\tamagoci\\PlantGameWindow.xaml.cs",
+              "RelativeToolTip": "tamagoci\\PlantGameWindow.xaml.cs",
+              "ViewState": "AgIAAG4AAAAAAAAAAAAAAG4AAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-15T07:48:37.467Z",
+              "WhenOpened": "2025-10-13T07:51:43.963Z",
               "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "PlantGameWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\User\\source\\repos\\tamagoci\\tamalama\\tamagoci\\PlantGameWindow.xaml",
+              "RelativeDocumentMoniker": "tamagoci\\PlantGameWindow.xaml",
+              "ToolTip": "C:\\Users\\User\\source\\repos\\tamagoci\\tamalama\\tamagoci\\PlantGameWindow.xaml",
+              "RelativeToolTip": "tamagoci\\PlantGameWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-10-13T07:51:14.027Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "MiniGamesWindow.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\User\\source\\repos\\tamagoci\\tamalama\\tamagoci\\MiniGamesWindow.xaml.cs",
+              "RelativeDocumentMoniker": "tamagoci\\MiniGamesWindow.xaml.cs",
+              "ToolTip": "C:\\Users\\User\\source\\repos\\tamagoci\\tamalama\\tamagoci\\MiniGamesWindow.xaml.cs",
+              "RelativeToolTip": "tamagoci\\MiniGamesWindow.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAADwvyEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-09T11:38:33.006Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "MiniGamesWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\User\\source\\repos\\tamagoci\\tamalama\\tamagoci\\MiniGamesWindow.xaml",
+              "RelativeDocumentMoniker": "tamagoci\\MiniGamesWindow.xaml",
+              "ToolTip": "C:\\Users\\User\\source\\repos\\tamagoci\\tamalama\\tamagoci\\MiniGamesWindow.xaml",
+              "RelativeToolTip": "tamagoci\\MiniGamesWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-10-09T11:38:21.541Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "FoodShopWindow.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\User\\source\\repos\\tamagoci\\tamalama\\tamagoci\\FoodShopWindow.xaml.cs",
+              "RelativeDocumentMoniker": "tamagoci\\FoodShopWindow.xaml.cs",
+              "ToolTip": "C:\\Users\\User\\source\\repos\\tamagoci\\tamalama\\tamagoci\\FoodShopWindow.xaml.cs",
+              "RelativeToolTip": "tamagoci\\FoodShopWindow.xaml.cs",
+              "ViewState": "AgIAACAAAAAAAAAAAAAUwDMAAAACAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-09T11:38:06.301Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "FoodShopWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\User\\source\\repos\\tamagoci\\tamalama\\tamagoci\\FoodShopWindow.xaml",
+              "RelativeDocumentMoniker": "tamagoci\\FoodShopWindow.xaml",
+              "ToolTip": "C:\\Users\\User\\source\\repos\\tamagoci\\tamalama\\tamagoci\\FoodShopWindow.xaml",
+              "RelativeToolTip": "tamagoci\\FoodShopWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-10-09T11:37:52.655Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Pet.cs",
+              "DocumentMoniker": "C:\\Users\\User\\source\\repos\\tamagoci\\tamalama\\tamagoci\\Pet.cs",
+              "RelativeDocumentMoniker": "tamagoci\\Pet.cs",
+              "ToolTip": "C:\\Users\\User\\source\\repos\\tamagoci\\tamalama\\tamagoci\\Pet.cs",
+              "RelativeToolTip": "tamagoci\\Pet.cs",
+              "ViewState": "AgIAABwAAAAAAAAAAAAqwEQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-09T10:32:13.339Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "GameWindow.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\User\\source\\repos\\tamagoci\\tamalama\\tamagoci\\GameWindow.xaml.cs",
+              "RelativeDocumentMoniker": "tamagoci\\GameWindow.xaml.cs",
+              "ToolTip": "C:\\Users\\User\\source\\repos\\tamagoci\\tamalama\\tamagoci\\GameWindow.xaml.cs",
+              "RelativeToolTip": "tamagoci\\GameWindow.xaml.cs",
+              "ViewState": "AgIAAJkAAAAAAAAAAAAqwK4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-09T10:31:04.606Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "GameWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\User\\source\\repos\\tamagoci\\tamalama\\tamagoci\\GameWindow.xaml",
+              "RelativeDocumentMoniker": "tamagoci\\GameWindow.xaml",
+              "ToolTip": "C:\\Users\\User\\source\\repos\\tamagoci\\tamalama\\tamagoci\\GameWindow.xaml",
+              "RelativeToolTip": "tamagoci\\GameWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-10-09T10:29:03.993Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "GameSettings.cs",
+              "DocumentMoniker": "C:\\Users\\User\\source\\repos\\tamagoci\\tamalama\\tamagoci\\GameSettings.cs",
+              "RelativeDocumentMoniker": "tamagoci\\GameSettings.cs",
+              "ToolTip": "C:\\Users\\User\\source\\repos\\tamagoci\\tamalama\\tamagoci\\GameSettings.cs",
+              "RelativeToolTip": "tamagoci\\GameSettings.cs",
+              "ViewState": "AgIAACkAAAAAAAAAAAAIwAkAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-15T08:32:12.028Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "SettingsWindow.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\User\\source\\repos\\tamagoci\\tamalama\\tamagoci\\SettingsWindow.xaml.cs",
+              "RelativeDocumentMoniker": "tamagoci\\SettingsWindow.xaml.cs",
+              "ToolTip": "C:\\Users\\User\\source\\repos\\tamagoci\\tamalama\\tamagoci\\SettingsWindow.xaml.cs",
+              "RelativeToolTip": "tamagoci\\SettingsWindow.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-15T08:31:47.255Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "SettingsWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\User\\source\\repos\\tamagoci\\tamalama\\tamagoci\\SettingsWindow.xaml",
+              "RelativeDocumentMoniker": "tamagoci\\SettingsWindow.xaml",
+              "ToolTip": "C:\\Users\\User\\source\\repos\\tamagoci\\tamalama\\tamagoci\\SettingsWindow.xaml",
+              "RelativeToolTip": "tamagoci\\SettingsWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-09-15T08:31:21.772Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "MainWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\User\\source\\repos\\tamagoci\\tamalama\\tamagoci\\MainWindow.xaml",
+              "RelativeDocumentMoniker": "tamagoci\\MainWindow.xaml",
+              "ToolTip": "C:\\Users\\User\\source\\repos\\tamagoci\\tamalama\\tamagoci\\MainWindow.xaml",
+              "RelativeToolTip": "tamagoci\\MainWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-09-15T07:48:38.415Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "MainWindow.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\User\\source\\repos\\tamagoci\\tamalama\\tamagoci\\MainWindow.xaml.cs",
+              "RelativeDocumentMoniker": "tamagoci\\MainWindow.xaml.cs",
+              "ToolTip": "C:\\Users\\User\\source\\repos\\tamagoci\\tamalama\\tamagoci\\MainWindow.xaml.cs",
+              "RelativeToolTip": "tamagoci\\MainWindow.xaml.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAAACIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-15T07:48:37.467Z"
             }
           ]
         }

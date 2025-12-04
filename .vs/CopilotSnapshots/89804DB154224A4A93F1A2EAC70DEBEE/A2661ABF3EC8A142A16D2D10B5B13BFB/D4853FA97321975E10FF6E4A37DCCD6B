@@ -1,0 +1,175 @@
+﻿using System;
+using System.Windows;
+using System.Windows.Threading;
+using System.Windows.Media.Imaging;
+
+namespace tamagoci
+{
+    public partial class GameWindow : Window
+    {
+        private Pet _pet;
+        private int _money = 100; // Начальные деньги
+        private DispatcherTimer _statusTimer;
+        private DispatcherTimer _hatchTimer;
+        private DateTime _hatchTime;
+        private bool _isHatched = false;
+
+        public GameWindow()
+        {
+            InitializeComponent();
+            _pet = new Pet();
+            _hatchTime = DateTime.Now.AddMinutes(0.1); // 2 минуты до вылупления (для теста; измените на 5+ для реальной игры)
+            UpdateMoneyUI();
+
+            // ВРЕМЕННЫЙ ФИКС: Покажи панель сразу для теста (закомментируй потом)
+            // StatusPanel.Visibility = Visibility.Visible;
+            // HatchPanel.Visibility = Visibility.Collapsed;
+            // _isHatched = true;
+            // PetImage.Source = new BitmapImage(new Uri("C:/Users/User/Downloads/baby_pet.png"));
+            // UpdateUI();
+            // StartStatusTimer();
+            // MessageBox.Show("Панель показана принудительно для дебага!");
+
+            StartHatchTimer();
+        }
+
+        private void UpdateMoneyUI()
+        {
+            MoneyText.Text = $"${_money}";
+        }
+
+        private void StartHatchTimer()
+        {
+            _hatchTimer = new DispatcherTimer();
+            _hatchTimer.Interval = TimeSpan.FromSeconds(1); // Обновление каждую секунду
+            _hatchTimer.Tick += (s, e) => {
+                TimeSpan remaining = _hatchTime - DateTime.Now;
+                if (remaining.TotalSeconds <= 0)
+                {
+                    HatchPet();
+                }
+                else
+                {
+                    HatchTimerText.Text = remaining.ToString(@"mm\:ss");
+                }
+            };
+            _hatchTimer.Start();
+            MessageBox.Show("Таймер вылупления запущен! Жди 2 мин или раскомментируй фикс выше."); // Debug: убери
+        }
+
+        private void HatchPet()
+        {
+            _hatchTimer.Stop();
+            _isHatched = true;
+            PetImage.Source = new BitmapImage(new Uri("C:/Users/User/Downloads/baby_pet.png")); // Изменить на изображение питомца
+            HatchPanel.Visibility = Visibility.Collapsed;
+            StatusPanel.Visibility = Visibility.Visible;
+            UpdateUI();
+            StartStatusTimer();
+            MessageBox.Show("Питомец вылупился! Теперь заботьтесь о нём. Кнопки должны появиться.");
+        }
+
+        private void UpdateUI()
+        {
+            if (!_isHatched) return;
+
+            // Clamp значения на 0-100, чтобы не "уезжали"
+            HungerProgressBar.Value = Math.Max(0, Math.Min(100, _pet.Hunger));
+            HungerText.Text = $"{(int)HungerProgressBar.Value}%";
+            HappinessProgressBar.Value = Math.Max(0, Math.Min(100, _pet.Happiness));
+            HappinessText.Text = $"{(int)HappinessProgressBar.Value}%";
+            HealthProgressBar.Value = Math.Max(0, Math.Min(100, _pet.Health));
+            HealthText.Text = $"{(int)HealthProgressBar.Value}%";
+            SleepProgressBar.Value = Math.Max(0, Math.Min(100, _pet.Sleep));
+            SleepText.Text = $"{(int)SleepProgressBar.Value}%";
+
+            // Смена изображения на основе здоровья
+            if (_pet.Cleanliness < 50)
+            {
+                PetImage.Source = new BitmapImage(new Uri("C:/Users/User/Downloads/sad_pet.png"));
+            }
+            else if (_isHatched)
+            {
+                PetImage.Source = new BitmapImage(new Uri("C:/Users/User/Downloads/baby_pet.png"));
+            }
+
+            UpdateMoneyUI();
+        }
+
+        private void StartStatusTimer()
+        {
+            if (_statusTimer != null) return;
+            _statusTimer = new DispatcherTimer();
+            _statusTimer.Interval = TimeSpan.FromSeconds(30); // ФИКС: Увеличил до 30 сек, чтобы голод не улетал быстро (было 1 мин или 10 сек)
+            _statusTimer.Tick += (s, e) => {
+                _pet.UpdateStatuses(GameSettings.Instance.Difficulty);
+                UpdateUI();
+                CheckPetStatus();
+            };
+            _statusTimer.Start();
+            MessageBox.Show("Таймер статусов запущен! Голод будет падать медленно."); // Debug: убери
+        }
+
+        private void CheckPetStatus()
+        {
+            if (_pet.Health <= 0)
+            {
+                MessageBox.Show("Ваш питомец умер! Игра окончена.");
+                _statusTimer.Stop();
+                this.Close();
+            }
+        }
+
+        // Остальные методы без изменений (FeedButton_Click, PlayButton_Click и т.д.)
+        private void FeedButton_Click(object sender, RoutedEventArgs e)
+        {
+            var foodShop = new FoodShopWindow(_money, (cost, foodType) =>
+            {
+                if (_money >= cost)
+                {
+                    _money -= cost;
+                    _pet.Feed(); // Упрощенно: кормление увеличивает голод независимо от типа еды
+                    if (foodType == "Вкусная еда") _pet.Happiness += 10; // Бонус к счастью для специальной еды
+                    UpdateUI();
+                }
+                else
+                {
+                    MessageBox.Show("Недостаточно денег!");
+                }
+            });
+            foodShop.ShowDialog();
+        }
+
+        private void PlayButton_Click(object sender, RoutedEventArgs e)
+        {
+            var miniGames = new MiniGamesWindow((earnedMoney) =>
+            {
+                _money += earnedMoney;
+                _pet.Play(); // Увеличивает счастье
+                UpdateUI();
+            });
+            miniGames.ShowDialog();
+        }
+
+        private void HealButton_Click(object sender, RoutedEventArgs e)
+        {
+            _pet.Heal();
+            UpdateUI();
+        }
+
+        private void CleanButton_Click(object sender, RoutedEventArgs e)
+        {
+            _pet.Clean();
+            UpdateUI();
+        }
+
+        private void BackToMenuButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (_statusTimer != null) _statusTimer.Stop();
+            if (_hatchTimer != null) _hatchTimer.Stop();
+            var mainWindow = new MainWindow();
+            mainWindow.Show();
+            this.Close();
+        }
+    }
+}

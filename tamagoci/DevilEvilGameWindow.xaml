@@ -1,0 +1,12 @@
+﻿<Window x:Class="tamagoci.DevilEvilGameWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Devil Evil: Странный Платформер" Height="400" Width="600"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+    <Canvas x:Name="GameCanvas" Background="Black">
+        <TextBlock x:Name="LevelText" Text="Уровень 1: Готовься к странностям!" 
+                   Canvas.Left="10" Canvas.Top="10" Foreground="White" FontSize="14"/>
+        <TextBlock x:Name="HintText" Text="" Canvas.Left="10" Canvas.Bottom="10" 
+                   Foreground="Yellow" FontSize="12" TextWrapping="Wrap"/>
+    </Canvas>
+</Window>

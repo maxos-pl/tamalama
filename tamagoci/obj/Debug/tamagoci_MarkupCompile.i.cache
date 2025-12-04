@@ -4,17 +4,17 @@
 winexe
 C#
 .cs
-C:\Users\User\source\repos\tamagoci\tamagoci\obj\Debug\
+C:\Users\User\source\repos\tamagoci\tamalama\tamagoci\obj\Debug\
 tamagoci
 none
 false
 DEBUG;TRACE
-C:\Users\User\source\repos\tamagoci\tamagoci\App.xaml
-21397482308
+C:\Users\User\source\repos\tamagoci\tamalama\tamagoci\App.xaml
+10-1111972077
 
-81086752192
+171902304716
 13-38814620
-MainWindow.xaml;SettingsWindow.xaml;
+CleanLlamaGameWindow.xaml;DevilEvilGameWindow.xaml;DinoGameWindow.xaml;FoodShopWindow.xaml;GameWindow.xaml;MainWindow.xaml;MiniGamesWindow.xaml;PlantGameWindow.xaml;SettingsWindow.xaml;SnakeGameWindow.xaml;
 
 False
 

@@ -55,10 +55,54 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="CleanLlamaGameWindow.xaml.cs">
+      <DependentUpon>CleanLlamaGameWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="DevilEvilGameWindow.xaml.cs">
+      <DependentUpon>DevilEvilGameWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="DinoGameWindow.xaml.cs">
+      <DependentUpon>DinoGameWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="FoodShopWindow.xaml.cs">
+      <DependentUpon>FoodShopWindow.xaml</DependentUpon>
+    </Compile>
     <Compile Include="GameSettings.cs" />
+    <Compile Include="GameWindow.xaml.cs">
+      <DependentUpon>GameWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="MiniGamesWindow.xaml.cs">
+      <DependentUpon>MiniGamesWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Pet.cs" />
+    <Compile Include="PlantGameWindow.xaml.cs">
+      <DependentUpon>PlantGameWindow.xaml</DependentUpon>
+    </Compile>
     <Compile Include="SettingsWindow.xaml.cs">
       <DependentUpon>SettingsWindow.xaml</DependentUpon>
     </Compile>
+    <Compile Include="SnakeGameWindow.xaml.cs">
+      <DependentUpon>SnakeGameWindow.xaml</DependentUpon>
+    </Compile>
+    <Page Include="CleanLlamaGameWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="DevilEvilGameWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="DinoGameWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="FoodShopWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="GameWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="MainWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -71,7 +115,19 @@
       <DependentUpon>MainWindow.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+    <Page Include="MiniGamesWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="PlantGameWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="SettingsWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="SnakeGameWindow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -101,6 +157,31 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\sick_pet.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\baby_pet.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\background.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\egg.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\sad_pet.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\menu_background.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\llama_cleanable.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\pet_exhausted.png" />
+    <Resource Include="Images\pet_tired.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

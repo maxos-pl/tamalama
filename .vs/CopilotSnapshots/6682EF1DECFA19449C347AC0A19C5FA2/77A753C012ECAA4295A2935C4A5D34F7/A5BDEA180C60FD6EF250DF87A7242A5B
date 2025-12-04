@@ -1,0 +1,202 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Shapes;
+using System.Windows.Threading;
+
+namespace tamagoci
+{
+    public partial class DinoGameWindow : Window
+    {
+        private int score = 0;
+        private Action<int> onGameEnd;
+        private DispatcherTimer gameTimer;
+        private DispatcherTimer timeTimer;
+        private Rectangle dino;
+        private Rectangle ground;
+        private List<Rectangle> obstacles = new List<Rectangle>();
+        private bool jumping = false;
+        private int jumpSpeed = 0;
+        private int obstacleSpeed = 5; // Уменьшена скорость для облегчения
+        private Random rand = new Random();
+        private int remainingTime = 30;
+        private bool _gameActive = false; // флаг, игра началась
+
+        public DinoGameWindow(Action<int> gameEndCallback)
+        {
+            InitializeComponent();
+            onGameEnd = gameEndCallback;
+            score = 0;
+            ScoreText.Text = $"Очки: {score}";
+            SetupGame();
+            gameTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(30) }; // Чуть медленнее для лучшего контроля
+            gameTimer.Tick += GameTimer_Tick;
+            gameTimer.Start();
+            timeTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
+            timeTimer.Tick += TimeTimer_Tick;
+            timeTimer.Start();
+            UpdateTimeDisplay(30);
+            GameCanvas.Focus();
+            _gameActive = true;
+        }
+
+        private void SetupGame()
+        {
+            // Dino - replace with Image for custom picture: <Image Source="pack://application:,,,/images/dino.png" />
+            dino = new Rectangle { Width = 25, Height = 25, Fill = Brushes.Blue };
+            Canvas.SetLeft(dino, 50);
+            Canvas.SetTop(dino, 120);
+            GameCanvas.Children.Add(dino);
+
+            // Ground
+            ground = new Rectangle { Width = 600, Height = 20, Fill = Brushes.Brown };
+            Canvas.SetTop(ground, 160);
+            GameCanvas.Children.Add(ground);
+
+            // Initial obstacles
+            CreateObstacleAt(350);
+            CreateObstacleAt(550);
+            CreateObstacleAt(800);
+        }
+
+        private void CreateObstacleAt(double position)
+        {
+            Rectangle obs = new Rectangle { Width = 20, Height = 20, Fill = Brushes.Red }; // Уменьшена высота для облегчения прыжка
+            Canvas.SetLeft(obs, position);
+            Canvas.SetTop(obs, 135); // Снижаем позицию препятствия для меньшей высоты (было 140)
+            obstacles.Add(obs);
+            GameCanvas.Children.Add(obs);
+        }
+
+        private void CreateObstacle()
+        {
+            double lastPos = 600;
+            if (obstacles.Count > 0)
+            {
+                lastPos = Canvas.GetLeft(obstacles[obstacles.Count - 1]) + 280 + rand.Next(-20, 40);
+            }
+            lastPos = Math.Max(600, lastPos); // Минимум за экраном
+            CreateObstacleAt(lastPos);
+        }
+
+        private void GameTimer_Tick(object sender, EventArgs e)
+        {
+            // Dino jump - сниженная высота прыжка
+            if (jumping)
+            {
+                double newTop = Canvas.GetTop(dino) - jumpSpeed;
+                Canvas.SetTop(dino, newTop);
+                jumpSpeed -= 1; // Меньшая гравитация для более плавного спуска
+                if (Canvas.GetTop(dino) >= 120)
+                {
+                    Canvas.SetTop(dino, 120);
+                    jumping = false;
+                    jumpSpeed = 0;
+                }
+            }
+
+            // Move and check obstacles
+            List<Rectangle> toRemove = new List<Rectangle>();
+            foreach (var obs in obstacles)
+            {
+                Canvas.SetLeft(obs, Canvas.GetLeft(obs) - obstacleSpeed);
+                if (Canvas.GetLeft(obs) < -20)
+                {
+                    toRemove.Add(obs);
+                    continue; // Пропускаем проверку коллизии для удаляемых
+                }
+
+                // Collision - улучшенная проверка: только если дно динозаврика ниже верха препятствия
+                double dinoLeft = Canvas.GetLeft(dino);
+                double dinoRight = dinoLeft + 25;
+                double obsLeft = Canvas.GetLeft(obs);
+                double obsRight = obsLeft + 20;
+                double dinoTop = Canvas.GetTop(dino);
+                double dinoBottom = dinoTop + 25;
+                double obsTop = Canvas.GetTop(obs);
+                double obsBottom = obsTop + 20;
+
+                bool xOverlap = dinoLeft < obsRight && dinoRight > obsLeft;
+                bool yOverlap = dinoTop < obsBottom && dinoBottom > obsTop;
+
+                if (xOverlap && yOverlap)
+                {
+                    // Дополнительная проверка: если динозаврик выше препятствия (перепрыгнул), игнорируем
+                    if (dinoBottom <= obsTop)
+                    {
+                        // Перепрыгнул - ничего не делаем
+                    }
+                    else
+                    {
+                        EndGame();
+                        return;
+                    }
+                }
+            }
+
+            foreach (var obs in toRemove)
+            {
+                GameCanvas.Children.Remove(obs);
+                obstacles.Remove(obs);
+                score += 10;
+                ScoreText.Text = $"Очки: {score}";
+            }
+
+            if (toRemove.Count > 0)
+            {
+                CreateObstacle();
+            }
+
+            // Increase speed over time/score
+            if (score > 30) obstacleSpeed = 6;
+            if (score > 70) obstacleSpeed = 8;
+        }
+
+        private void Window_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Space && Canvas.GetTop(dino) >= 120)
+            {
+                jumping = true;
+                jumpSpeed = 13; // Сниженная начальная скорость для меньшей высоты (примерно 36 пикселей вверх)
+            }
+            if (e.Key == Key.Escape)
+            {
+                // Treat Escape as cancel: stop timers and close without calling callback
+                gameTimer?.Stop();
+                timeTimer?.Stop();
+                _gameActive = false;
+                this.Close();
+            }
+        }
+
+        private void TimeTimer_Tick(object sender, EventArgs e)
+        {
+            remainingTime--;
+            UpdateTimeDisplay(remainingTime);
+            if (remainingTime <= 0)
+            {
+                EndGame();
+            }
+        }
+
+        private void UpdateTimeDisplay(int seconds)
+        {
+            TimeText.Text = $"Время: {seconds} сек";
+        }
+
+        private void EndGame()
+        {
+            if (!_gameActive) return; // если игра уже отменена, ничего не делаем
+            gameTimer?.Stop();
+            timeTimer?.Stop();
+            _gameActive = false;
+            int earnedMoney = score / 5;
+            onGameEnd?.Invoke(earnedMoney);
+            MessageBox.Show($"Игра окончена! Заработано: ${earnedMoney}");
+            this.Close();
+        }
+    }
+}

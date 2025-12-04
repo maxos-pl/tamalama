@@ -1,0 +1,265 @@
+﻿using System;
+using System.Windows;
+using System.Windows.Threading;
+using System.Windows.Media.Imaging;
+using System.Diagnostics;
+
+namespace tamagoci
+{
+    public partial class GameWindow : Window
+    {
+        private Pet _pet;
+        private int _money = 100; // Начальные деньги
+        private DispatcherTimer _statusTimer;
+        private DispatcherTimer _hatchTimer;
+        private DateTime _hatchTime;
+        private bool _isHatched = false;
+
+        public GameWindow()
+        {
+            InitializeComponent();
+            _pet = new Pet();
+            _hatchTime = DateTime.Now.AddMinutes(0.1); // 2 минуты до вылупления (для теста; измените на 5+ для реальной игры)
+            UpdateMoneyUI();
+
+#if DEBUG
+            // В режиме отладки показываем панель сразу, чтобы видеть падение статусов
+            StatusPanel.Visibility = Visibility.Visible;
+            HatchPanel.Visibility = Visibility.Collapsed;
+            _isHatched = true;
+            SetPetImage("/Images/baby_pet.png", "C:/Users/User/Downloads/baby_pet.png");
+            UpdateUI();
+            StartStatusTimer();
+#else
+            StartHatchTimer();
+#endif
+        }
+
+        private void UpdateMoneyUI()
+        {
+            MoneyText.Text = $"${_money}";
+        }
+
+        private void StartHatchTimer()
+        {
+            _hatchTimer = new DispatcherTimer();
+            _hatchTimer.Interval = TimeSpan.FromSeconds(1); // Обновление каждую секунду
+            _hatchTimer.Tick += (s, e) => {
+                TimeSpan remaining = _hatchTime - DateTime.Now;
+                if (remaining.TotalSeconds <= 0)
+                {
+                    HatchPet();
+                }
+                else
+                {
+                    HatchTimerText.Text = remaining.ToString(@"mm\:ss");
+                }
+            };
+            _hatchTimer.Start();
+        }
+
+        private void HatchPet()
+        {
+            _hatchTimer?.Stop();
+            _isHatched = true;
+            SetPetImage("/Images/baby_pet.png", "C:/Users/User/Downloads/baby_pet.png");
+            HatchPanel.Visibility = Visibility.Collapsed;
+            StatusPanel.Visibility = Visibility.Visible;
+            UpdateUI();
+            StartStatusTimer();
+        }
+
+        // New helper: try pack URI then fallback to file path
+        private void SetPetImage(string packRelativePath, string fallbackFilePath)
+        {
+            try
+            {
+                // Try pack URI (application resource)
+                var packUri = new Uri("pack://application:,,," + packRelativePath, UriKind.Absolute);
+                PetImage.Source = new BitmapImage(packUri);
+                Debug.WriteLine("SetPetImage: loaded from pack URI: " + packUri);
+                return;
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine("SetPetImage: pack URI failed: " + ex.Message);
+            }
+
+            try
+            {
+                if (!string.IsNullOrEmpty(fallbackFilePath))
+                {
+                    var fileUri = new Uri(fallbackFilePath, UriKind.Absolute);
+                    PetImage.Source = new BitmapImage(fileUri);
+                    Debug.WriteLine("SetPetImage: loaded from file: " + fileUri);
+                    return;
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine("SetPetImage: file fallback failed: " + ex.Message);
+            }
+
+            Debug.WriteLine("SetPetImage: failed to load image for " + packRelativePath + " and fallback " + fallbackFilePath);
+        }
+
+        private void UpdateUI()
+        {
+            if (!_isHatched) return;
+
+            // Обновление прогрессбаров
+            HungerProgressBar.Value = Math.Max(0, Math.Min(100, _pet.Hunger));
+            HungerText.Text = $"{(int)HungerProgressBar.Value}%";
+            HappinessProgressBar.Value = Math.Max(0, Math.Min(100, _pet.Happiness));
+            HappinessText.Text = $"{(int)HappinessProgressBar.Value}%";
+            HealthProgressBar.Value = Math.Max(0, Math.Min(100, _pet.Health));
+            HealthText.Text = $"{(int)HealthProgressBar.Value}%";
+            if (this.FindName("CleanlinessProgressBar") is System.Windows.Controls.ProgressBar cleanBar)
+                cleanBar.Value = Math.Max(0, Math.Min(100, _pet.Cleanliness));
+            if (this.FindName("CleanlinessText") is System.Windows.Controls.TextBlock cleanText)
+                cleanText.Text = $"{(int)Math.Max(0, Math.Min(100, _pet.Cleanliness))}%";
+            SleepProgressBar.Value = Math.Max(0, Math.Min(100, _pet.Sleep));
+            SleepText.Text = $"{(int)SleepProgressBar.Value}%";
+
+            // Выбор изображения: подробнее по грязи (приоритет здоровья -> очень грязный -> грязный -> грустный -> обычный)
+            if (_pet.Health < 50)
+            {
+                SetPetImage("/Images/sick_pet.png", "C:/Users/User/Downloads/sick_pet.png");
+            }
+            else if (_pet.Cleanliness < 20)
+            {
+                // Очень грязный — можно показать отдельный артефакт (грязные пятна / сильный эффект)
+                SetPetImage("/Images/very_dirty_pet.png", "C:/Users/User/Downloads/very_dirty_pet.png");
+            }
+            else if (_pet.Cleanliness < 50)
+            {
+                // Немного грязный — легкая визуальная смена
+                SetPetImage("/Images/dirty_pet.png", "C:/Users/User/Downloads/dirty_pet.png");
+            }
+            else if (_pet.Happiness < 50)
+            {
+                SetPetImage("/Images/sad_pet.png", "C:/Users/User/Downloads/sad_pet.png");
+            }
+            else if (_isHatched)
+            {
+                SetPetImage("/Images/baby_pet.png", "C:/Users/User/Downloads/baby_pet.png");
+            }
+
+            UpdateMoneyUI();
+        }
+
+        private void StartStatusTimer()
+        {
+            if (_statusTimer != null) return;
+            _statusTimer = new DispatcherTimer();
+            _statusTimer.Interval = TimeSpan.FromSeconds(10); // Сделал короче для наглядности
+            _statusTimer.Tick += (s, e) => {
+                _pet.UpdateStatuses(GameSettings.Instance.Difficulty);
+
+                // Тест: при наличии слайдера увеличиваем падение здоровья дополнительно
+                try
+                {
+                    if (this.FindName("FastHealthSlider") is System.Windows.Controls.Slider slider)
+                    {
+                        double extra = slider.Value; // 0..20
+                        if (extra > 0)
+                        {
+                            _pet.Health = Math.Max(0, _pet.Health - extra);
+                        }
+                    }
+                }
+                catch { }
+
+                // Дополнительный слайдер для ускорения потери чистоты
+                try
+                {
+                    if (this.FindName("FastDirtinessSlider") is System.Windows.Controls.Slider dirtSlider)
+                    {
+                        double extraDirt = dirtSlider.Value; // 0..20
+                        if (extraDirt > 0)
+                        {
+                            _pet.Cleanliness = Math.Max(0, _pet.Cleanliness - extraDirt);
+                        }
+                    }
+                }
+                catch { }
+
+                UpdateUI();
+                CheckPetStatus();
+            };
+            _statusTimer.Start();
+        }
+
+        private void CheckPetStatus()
+        {
+            if (_pet.Health <= 0)
+            {
+                MessageBox.Show("Ваш питомец умер! Игра окончена.");
+                _statusTimer.Stop();
+                this.Close();
+            }
+        }
+
+        // Остальные методы без изменений (FeedButton_Click, PlayButton_Click и т.д.)
+        private void FeedButton_Click(object sender, RoutedEventArgs e)
+        {
+            var foodShop = new FoodShopWindow(_money, (cost, foodType) =>
+            {
+                if (_money >= cost)
+                {
+                    _money -= cost;
+                    _pet.Feed(); // Упрощенно: кормление увеличивает голод независимо от типа еды
+                    if (foodType == "Вкусная еда") _pet.Happiness += 10; // Бонус к счастью для специальной еды
+                    UpdateUI();
+                }
+                else
+                {
+                    MessageBox.Show("Недостаточно денег!");
+                }
+            });
+            foodShop.ShowDialog();
+        }
+
+        private void PlayButton_Click(object sender, RoutedEventArgs e)
+        {
+            var miniGames = new MiniGamesWindow((earnedMoney) =>
+            {
+                _money += earnedMoney;
+                _pet.Play(); // Увеличивает счастье
+                UpdateUI();
+            });
+            miniGames.ShowDialog();
+        }
+
+        private void HealButton_Click(object sender, RoutedEventArgs e)
+        {
+            _pet.Heal();
+            UpdateUI();
+        }
+
+        private void CleanButton_Click(object sender, RoutedEventArgs e)
+        {
+            // Вместо мгновенной чистки откроем мини-игру по чистке ламы
+            var cleanLlama = new CleanLlamaGameWindow((earned) =>
+            {
+                // Награда: чистка в мини-игре даёт + к чистоте и небольшое восстановление здоровья
+                if (earned > 0)
+                {
+                    _pet.Clean();
+                    _pet.Health = Math.Min(100, _pet.Health + 5);
+                }
+                UpdateUI();
+            });
+            cleanLlama.ShowDialog();
+        }
+
+        private void BackToMenuButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (_statusTimer != null) _statusTimer.Stop();
+            if (_hatchTimer != null) _hatchTimer.Stop();
+            var mainWindow = new MainWindow();
+            mainWindow.Show();
+            this.Close();
+        }
+    }
+}

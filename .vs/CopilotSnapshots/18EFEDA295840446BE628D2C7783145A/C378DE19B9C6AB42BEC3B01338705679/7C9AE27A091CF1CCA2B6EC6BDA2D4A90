@@ -1,0 +1,64 @@
+﻿<Window x:Class="tamagoci.MiniGamesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Выбор мини-игры" Height="520" Width="380"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+    <Window.Resources>
+        <Style x:Key="NiceMiniButton" TargetType="Button">
+            <Setter Property="Height" Value="56"/>
+            <Setter Property="Margin" Value="6"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" CornerRadius="10" Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.95"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.85"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <LinearGradientBrush x:Key="PrimaryBrush" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#FF6EC6FF" Offset="0"/>
+            <GradientStop Color="#FF42A5F5" Offset="1"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="AccentBrush" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#FFFFB74D" Offset="0"/>
+            <GradientStop Color="#FFFF8A65" Offset="1"/>
+        </LinearGradientBrush>
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#222"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Background="#FFF7FBFF">
+        <StackPanel Margin="12">
+            <TextBlock Text="Выберите мини-игру:" FontSize="18" FontWeight="Bold" Margin="6" HorizontalAlignment="Center"/>
+            <ScrollViewer VerticalScrollBarVisibility="Auto" Height="420">
+                <StackPanel x:Name="GamesPanel" Margin="6">
+                    <Button Style="{StaticResource NiceMiniButton}" Background="{StaticResource PrimaryBrush}" Click="PlantButton_Click">1. Вырастить растение</Button>
+                    <Button Style="{StaticResource NiceMiniButton}" Background="{StaticResource PrimaryBrush}" Click="SnakeButton_Click">2. Собрать предметы (как змейка)</Button>
+                    <Button Style="{StaticResource NiceMiniButton}" Background="{StaticResource AccentBrush}" Click="DinoButton_Click">3. Динозаврик</Button>
+                    <Button Style="{StaticResource NiceMiniButton}" Background="#FFE57373" Click="DevilEvilButton_Click">4. Devil Evil</Button>
+                    <Button Style="{StaticResource NiceMiniButton}" Background="#FF8D6E63" Click="CleanLlamaButton_Click">5. Почистить ламу</Button>
+                    <!-- If more games are added, they will appear here and be scrollable -->
+                </StackPanel>
+            </ScrollViewer>
+        </StackPanel>
+    </Grid>
+</Window>

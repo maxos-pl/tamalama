@@ -11,8 +11,9 @@ namespace tamagoci
 
         private void StartButton_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Запуск игры!");
-            // Например: var gameWindow = new GameWindow(); gameWindow.Show(); this.Close();
+            var gameWindow = new GameWindow();
+            gameWindow.Show();
+            this.Close();
         }
 
         private void SettingsButton_Click(object sender, RoutedEventArgs e)
